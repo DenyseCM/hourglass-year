@@ -1,0 +1,5 @@
+The pictures in this folder are by Denyse Allen, Chronicle Makers
+(https://chroniclemakers.com), licensed under CC BY-NC 4.0:
+https://creativecommons.org/licenses/by-nc/4.0/
+The full terms are in ARTWORK-LICENSE.txt at the top of the repository.
+frame.js and make.py are code, under the MIT license in LICENSE.

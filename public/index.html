@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A free iPhone Lock Screen hourglass. One bead falls every day of the year. By Denyse Allen, Chronicle Makers.">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hourglass">
+<meta name="theme-color" content="#1d0f08">
+<title>Hourglass Year</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Fell;src:url(fonts/fell.woff2);font-display:swap}
+@font-face{font-family:Fell;font-style:italic;src:url(fonts/fell-italic.woff2);font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1d0f08;color:#f3e4c2;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{height:100dvh;display:grid;place-items:center;overflow:hidden}
+#stage{position:relative;aspect-ratio:1320/2868;width:min(100vw,calc(100dvh*1320/2868));container-type:inline-size}
+#play{display:block;width:100%;height:100%;background:none;border:0;padding:0;cursor:pointer}
+canvas{width:100%;height:100%;display:block}
+.sign{position:absolute;left:24%;right:24%;top:8.5%;height:14.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;text-align:center}
+h1{margin:0;font:400 15cqw/.9 Fell,Georgia,serif;color:#f3e4c2;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.btn{white-space:nowrap;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid #6b4a1c;background:#e5c273;color:#2a1708;cursor:pointer}
+.credit{position:absolute;left:0;right:0;bottom:1.6%;text-align:center;font:italic max(15px,4.3cqw)/1.3 Fell,Georgia,serif;color:#3b2411}
+.credit a{color:inherit;display:inline-block;padding:6px}
+:focus-visible{outline:3px solid #b3243c;outline-offset:3px}
+dialog{border:0;padding:0;margin:auto;width:min(560px,100%);max-width:100%;max-height:100dvh;background:#f1e2c0;color:#33200f;border-radius:12px}
+dialog::backdrop{background:rgba(20,10,4,.75)}
+.sheet{padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+h2{margin:0 0 8px;font:400 30px/1.15 Fell,Georgia,serif}h3{margin:26px 0 8px;font:400 23px/1.2 Fell,Georgia,serif}
+ol{margin:0;padding-left:24px}li{margin:8px 0}p{margin:8px 0}.sheet a{color:#8a1c30}
+.link{display:block;overflow-wrap:anywhere;background:#fff8e6;border:1px solid #c9a866;border-radius:8px;padding:12px;margin:8px 0;font:15px/1.4 ui-monospace,Menlo,monospace;user-select:all;-webkit-user-select:all}
+.quiet{background:none;border-color:#8a6a35}.note{color:#5e452b;font-size:15px}
+</style>
+</head>
+<body>
+<main><div id="stage">
+  <button id="play" aria-label="Play today's bead again"><canvas id="c" role="img"></canvas></button>
+  <div class="sign"><h1 id="year"></h1><button class="btn" id="open">Get it on your iPhone</button></div>
+  <div class="credit"><a href="https://chroniclemakers.com">Made by Denyse Allen, Chronicle Makers</a></div>
+</div></main>
+<dialog id="how" aria-labelledby="ht"><div class="sheet">
+  <h2 id="ht">Put it on your Lock Screen</h2>
+  <p>Your iPhone's own Shortcuts app fetches a new picture each night. It takes about five minutes to set up, once.</p>
+  <p><b>Already have a daily wallpaper shortcut?</b> Copy the link in step 2 and paste it over the web address in your shortcut. That's all.</p>
+  <h3>1. Make a wallpaper to update</h3>
+  <ol>
+    <li><a href="today.jpg">Open this picture</a>, then press and hold it and save it to Photos.</li>
+    <li>Go to <b>Settings › Wallpaper › Add New Wallpaper › Photos</b>, choose the picture, then tap <b>Add</b> and <b>Set as Wallpaper Pair</b>.</li>
+  </ol>
+  <h3>2. Copy your picture link</h3>
+  <p>It includes your time zone, so the day changes at your midnight.</p>
+  <code class="link" id="url"></code>
+  <button class="btn" id="copy">Copy link</button> <span id="said" role="status"></span>
+  <h3>3. Build the shortcut</h3>
+  <ol>
+    <li>In <b>Shortcuts</b>, tap <b>+</b>. If you see "Describe a shortcut", tap <b>Edit</b>.</li>
+    <li>Add <b>Get Contents of URL</b> and paste your link.</li>
+    <li>Add <b>Set Wallpaper Photo</b>. Choose the wallpaper from step 1, and <b>Lock Screen</b> only. Tap the arrow and turn off <b>Show Preview</b> and <b>Crop to Subject</b>.</li>
+    <li>Tap <b>▶</b> once. If it asks permission, choose <b>Always Allow</b>.</li>
+  </ol>
+  <h3>4. Run it every night</h3>
+  <p><b>iOS 27:</b> in the same shortcut, search for <b>Automation</b> and add <b>Time of Day</b>. Set it to 12:05 AM, repeating every day. Then turn on <b>Allow Running When Locked</b> under Info › Privacy.</p>
+  <p><b>iOS 26 or earlier:</b> open the <b>Automation</b> tab, add <b>Time of Day</b>, 12:05 AM, <b>Daily</b>, <b>Run Immediately</b>, and choose your shortcut.</p>
+  <h3>See the bead fall</h3>
+  <p>A Lock Screen picture can't move. To watch the bead fall, open this page in Safari, tap Share, then <b>Add to Home Screen</b>. The fall plays the first time you open it each day.</p>
+  <p class="note">The shortcut only downloads one picture. It doesn't read your photos, contacts or location. The picture link carries your time zone and nothing else about you.</p>
+  <p class="note">Hourglass Year is free, from Denyse Allen at <a href="https://chroniclemakers.com">ChronicleMakers.com</a>.</p>
+  <button class="btn quiet" id="close">Close</button>
+</div></dialog>
+<script src="hourglass.js"></script>
+<script src="art/art.js"></script>
+<script>
+const G = Hourglass, $ = id => document.getElementById(id), c = $('c'), S = 0.9;
+c.width = G.W * S; c.height = G.H * S;
+const ctx = c.getContext('2d'); ctx.scale(S, S);
+const q = new URLSearchParams(location.search), fake = /^\d{4}-\d\d-\d\d$/.test(q.get('date') || '') && q.get('date');
+let raf = 0, model, shown;
+function today() {
+  const n = new Date(), a = fake ? fake.split('-').map(Number) : [n.getFullYear(), n.getMonth() + 1, n.getDate()];
+  return { y: a[0], day: G.dayOf(...a), key: a.join('-') };
+}
+function show(play) {
+  cancelAnimationFrame(raf);
+  const d = today(), total = G.daysIn(d.y);
+  if (!model || model.total !== total) model = G.build(total);
+  shown = d.key; $('year').textContent = d.y;
+  c.setAttribute('aria-label', `Hourglass: ${d.day} days at the bottom, ${total - d.day} left at the top`);
+  if (!play || matchMedia('(prefers-reduced-motion: reduce)').matches) return G.draw(ctx, model, d.day, 1);
+  let t0; const ms = 7000;
+  G.draw(ctx, model, d.day, 0);
+  const step = now => { t0 ??= now + 600; const t = Math.min(1, Math.max(0, (now - t0) / ms)); G.draw(ctx, model, d.day, t); if (t < 1) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+}
+function visit() {
+  const k = today().key; let seen; try { seen = localStorage.getItem('seen'); localStorage.setItem('seen', k); } catch {}
+  if (seen !== k) show(true); else if (shown !== k) show(false);
+}
+G.ready.then(() => { visit(); document.addEventListener('visibilitychange', () => { if (!document.hidden) visit(); }); });
+$('play').onclick = () => show(true);
+let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+$('url').textContent = location.origin + '/today.jpg' + (tz ? '?tz=' + tz : '');
+$('open').onclick = () => $('how').showModal();
+$('how').onclick = e => { if (e.target === $('how')) $('how').close(); };
+$('close').onclick = () => $('how').close();
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('url').textContent); $('said').textContent = 'Copied'; } catch { $('said').textContent = 'Press and hold the link to copy it'; } };
+</script>
+</body>
+</html>
